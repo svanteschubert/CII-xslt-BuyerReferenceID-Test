@@ -45,12 +45,12 @@
          </ram:SpecifiedLineTradeSettlement>
       </ram:IncludedSupplyChainTradeLineItem>
       <ram:ApplicableHeaderTradeAgreement>
-         <ram:BuyerReference>105 158 004 - 11023 - 45</ram:BuyerReference>
-         <ram:BuyerReference>205 158 004 - 11023 - 46</ram:BuyerReference>
-         <ram:BuyerReference>305 158 004 - 11023 - 47</ram:BuyerReference>
-         <ram:BuyerReferenceID schemeID="1153" schemeAgencyID="6">AVE1</ram:BuyerReferenceID>
-         <ram:BuyerReferenceID schemeID="1153" schemeAgencyID="6">AVE2</ram:BuyerReferenceID>
-         <ram:BuyerReferenceID schemeID="1153" schemeAgencyID="6">AVE3</ram:BuyerReferenceID>
+         <ram:BuyerReference>1</ram:BuyerReference>
+         <ram:BuyerReference>2</ram:BuyerReference>
+         <ram:BuyerReference>3</ram:BuyerReference>
+         <ram:BuyerReferenceID schemeID="1153" schemeAgencyID="6">A</ram:BuyerReferenceID>
+         <ram:BuyerReferenceID schemeID="1153" schemeAgencyID="6">B</ram:BuyerReferenceID>
+         <ram:BuyerReferenceID schemeID="1153" schemeAgencyID="6">C</ram:BuyerReferenceID>
          <ram:SellerTradeParty>
 			<ram:ID>549910</ram:ID>
             <ram:Name>Verkehrsbetriebe GmbH</ram:Name>

@@ -6,20 +6,24 @@
   xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100"
   exclude-result-prefixes="rsm ram udt">
 
-  <!-- Produce a tiny XML payload so tests can assert with XPath -->
   <xsl:output method="xml" indent="yes" encoding="UTF-8"/>
 
   <xsl:template match="/">
     <xsl:variable name="agre"
-      select="//ram:ApplicableHeaderTradeAgreement[ram:BuyerReference][1]"/>
-    <xsl:variable name="ref"  select="$agre/ram:BuyerReference[1]"/>
-    <xsl:variable name="refId"
-      select="$ref/following::ram:BuyerReferenceID
-                [ancestor::ram:ApplicableHeaderTradeAgreement[1] is $agre][1]"/>
+      select="//ram:ApplicableHeaderTradeAgreement[ram:BuyerReference or ram:BuyerReferenceID][1]"/>
 
     <result>
-      <BuyerReference><xsl:value-of select="$ref"/></BuyerReference>
-      <BuyerReferenceID><xsl:value-of select="$refId"/></BuyerReferenceID>
+      <xsl:for-each select="$agre/ram:BuyerReference">
+        <xsl:variable name="i" select="position()"/>
+        <xsl:text>[</xsl:text>
+        <xsl:value-of select="normalize-space(.)"/>
+        <xsl:text>,</xsl:text>
+        <xsl:value-of select="normalize-space($agre/ram:BuyerReferenceID[$i])"/>
+        <xsl:text>]</xsl:text>
+        <xsl:if test="position() ne last()">
+          <xsl:text>, </xsl:text>
+        </xsl:if>
+      </xsl:for-each>
     </result>
   </xsl:template>
 

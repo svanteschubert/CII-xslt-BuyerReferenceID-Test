@@ -2,12 +2,21 @@ package eu.wg1;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
+import net.sf.saxon.lib.StandardLogger;
 import net.sf.saxon.s9api.Processor;
 import net.sf.saxon.s9api.XdmDestination;
+import net.sf.saxon.s9api.XdmItem;
 import net.sf.saxon.s9api.XdmNode;
+import net.sf.saxon.s9api.XdmSequenceIterator;
+import net.sf.saxon.s9api.XdmValue;
 import net.sf.saxon.s9api.XPathCompiler;
 import net.sf.saxon.s9api.XPathSelector;
 import net.sf.saxon.s9api.XdmAtomicValue;
@@ -22,8 +31,9 @@ import org.junit.jupiter.api.Test;
 public class BuyerReferenceExtractionTest {
 
   @Test
-  void extractsFirstBuyerReferenceAndId() throws Exception {
+  void extractsThreePairsUsingKey() throws Exception {
     Processor proc = new Processor(false);
+    proc.getUnderlyingConfiguration().setLogger(new StandardLogger(System.out));
     XsltCompiler compiler = proc.newXsltCompiler();
 
     try (InputStream xsl = getClass().getResourceAsStream("/extract-buyerref.xsl");
@@ -43,17 +53,15 @@ public class BuyerReferenceExtractionTest {
       XdmNode out = dest.getXdmNode();
       XPathCompiler xpc = proc.newXPathCompiler();
 
-      // Assert exact values from the provided XML
-      XPathSelector selRef = xpc.compile("/result/BuyerReference/string()").load();
-      selRef.setContextItem(out);
-      String buyerRef = ((XdmAtomicValue) selRef.evaluateSingle()).getStringValue();
+      // Extract the normalized textual result, e.g. "[1,A], [2,B], [3,C]"
+      XPathSelector textSel = xpc.compile("normalize-space(/result)").load();
+      textSel.setContextItem(out);
+      XdmAtomicValue textValue = (XdmAtomicValue) textSel.evaluateSingle();
+      String resultText = textValue.getStringValue();
 
-      XPathSelector selRefId = xpc.compile("/result/BuyerReferenceID/string()").load();
-      selRefId.setContextItem(out);
-      String buyerRefId = ((XdmAtomicValue) selRefId.evaluateSingle()).getStringValue();
+      System.out.println("Extracted pairs: " + resultText);
 
-      assertEquals("105 158 004 - 11023 - 45", buyerRef, "First BuyerReference");
-      assertEquals("AVE1", buyerRefId, "First following BuyerReferenceID");
+      assertEquals("[1,A], [2,B], [3,C]", resultText);
     }
   }
 }
