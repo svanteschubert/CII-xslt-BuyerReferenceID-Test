@@ -138,12 +138,12 @@ costs, losses or damages could normally have been foreseen.
          </ram:SpecifiedLineTradeSettlement>
       </ram:IncludedSupplyChainTradeLineItem>
       <ram:ApplicableHeaderTradeAgreement>
-         <ram:BuyerReference>1</ram:BuyerReference>
-         <ram:BuyerReference>2</ram:BuyerReference>
-         <ram:BuyerReference>3</ram:BuyerReference>
-         <ram:BuyerReferenceID schemeID="1153" schemeAgencyID="6">A</ram:BuyerReferenceID>
-         <ram:BuyerReferenceID schemeID="1153" schemeAgencyID="6">B</ram:BuyerReferenceID>
-         <ram:BuyerReferenceID schemeID="1153" schemeAgencyID="6">C</ram:BuyerReferenceID>
+         <ram:BuyerReference>111 158 004 - 11023 - 11</ram:BuyerReference>
+         <ram:BuyerReference>4711</ram:BuyerReference>
+         <ram:BuyerReference>222 158 004 - 11023 - 22</ram:BuyerReference>
+         <ram:BuyerReferenceID schemeID="1153" schemeAgencyID="6">AVE</ram:BuyerReferenceID>
+         <ram:BuyerReferenceID schemeID="1153" schemeAgencyID="6">ZZZ</ram:BuyerReferenceID>
+         <ram:BuyerReferenceID schemeID="1153" schemeAgencyID="6">AVE</ram:BuyerReferenceID>
          <ram:SellerTradeParty>
 			<ram:ID>549910</ram:ID>
             <ram:Name>Verkehrsbetriebe GmbH</ram:Name>

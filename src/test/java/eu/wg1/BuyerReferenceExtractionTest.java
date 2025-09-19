@@ -53,7 +53,7 @@ public class BuyerReferenceExtractionTest {
       XdmNode out = dest.getXdmNode();
       XPathCompiler xpc = proc.newXPathCompiler();
 
-      // Extract the normalized textual result, e.g. "[1,A], [2,B], [3,C]"
+      // Extract the normalized textual result, e.g. "[111 158 004 - 11023 - 11,AVE], [4711,ZZZ], [222 158 004 - 11023 - 22,AVE]"
       XPathSelector textSel = xpc.compile("normalize-space(/result)").load();
       textSel.setContextItem(out);
       XdmAtomicValue textValue = (XdmAtomicValue) textSel.evaluateSingle();
@@ -61,7 +61,7 @@ public class BuyerReferenceExtractionTest {
 
       System.out.println("Extracted pairs: " + resultText);
 
-      assertEquals("[1,A], [2,B], [3,C]", resultText);
+      assertEquals("[111 158 004 - 11023 - 11,AVE], [4711,ZZZ], [222 158 004 - 11023 - 22,AVE]", resultText);
     }
   }
 }
