@@ -6,6 +6,10 @@
   xmlns:udt="urn:un:unece:uncefact:data:standard:UnqualifiedDataType:100"
   exclude-result-prefixes="rsm ram udt">
 
+  <!-- Key: index (1-based position among BuyerReferenceID siblings) -> BuyerReferenceID node -->
+  <xsl:key name="id-by-index" match="ram:BuyerReferenceID"
+           use="count(preceding-sibling::ram:BuyerReferenceID) + 1"/>
+
   <xsl:output method="xml" indent="yes" encoding="UTF-8"/>
 
   <xsl:template match="/">
@@ -15,10 +19,11 @@
     <result>
       <xsl:for-each select="$agre/ram:BuyerReference">
         <xsl:variable name="i" select="position()"/>
+        <xsl:variable name="idNode" select="key('id-by-index', $i)[1]"/>
         <xsl:text>[</xsl:text>
         <xsl:value-of select="normalize-space(.)"/>
         <xsl:text>,</xsl:text>
-        <xsl:value-of select="normalize-space($agre/ram:BuyerReferenceID[$i])"/>
+        <xsl:value-of select="normalize-space($idNode)"/>
         <xsl:text>]</xsl:text>
         <xsl:if test="position() ne last()">
           <xsl:text>, </xsl:text>
